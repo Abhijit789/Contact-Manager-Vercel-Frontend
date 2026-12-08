@@ -1,7 +1,8 @@
 import axios from "axios"
+import { API_BASE_URL } from "../../config/api";
 
 export class ContactServices{
-    static serverUrl="http://localhost:8000"
+    static serverUrl=API_BASE_URL;
     static getAllContacts(){
         let dataUrl=`${this.serverUrl}/contacts`
         return axios.get(dataUrl)

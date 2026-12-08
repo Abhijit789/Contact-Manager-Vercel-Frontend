@@ -8,7 +8,7 @@
       "email": "rohit123@gmail.com",
       "title": "Cricketer",
       "company": "BCCI",
-      "groupId": "Friends"
+      "groupId": "Frie"
     },
     {
       "id": "bd1d",
@@ -44,5 +44,6 @@
       "id": "3",
       "name": "family"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

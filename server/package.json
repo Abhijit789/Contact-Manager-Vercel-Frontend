@@ -1,13 +1,13 @@
+
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Contact Manager JSON Server API",
   "scripts": {
-    "start":"json-server --watch db.json -p 8000",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "json-server db.json --host 0.0.0.0 --port $PORT",
+    "dev": "json-server db.json --host 0.0.0.0 --port 8000"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "dependencies": {
+    "json-server": "^1.0.0-alpha.23"
+  }
 }
