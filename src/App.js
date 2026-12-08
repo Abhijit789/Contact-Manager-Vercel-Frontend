@@ -6,14 +6,12 @@ import EditContact from './Components/contacts/EditContact/EditContact'
 import ViewContact from './Components/contacts/ViewContact/ViewContact'
 import NavBar from './Components/NavBar/NavBar'
 import './index.css'
-import Spinner from './Components/Spinner/Spinner'
 
 
 
 const App = () => {
   return (
     <div>
-      {/* <Spinner/> */}
       <NavBar/>
         <Routes>
             <Route path='/' element={<Navigate to={'/contacts/list'}/>}/>

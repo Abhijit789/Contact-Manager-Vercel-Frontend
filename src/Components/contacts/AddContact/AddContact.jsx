@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ContactServices } from '../../ContactServices/ContactServices'
-import Spinner from '../../Spinner/Spinner'
 
 
 const AddContact = () => {
