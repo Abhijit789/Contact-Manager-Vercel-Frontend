@@ -11,7 +11,7 @@ const ViewContact = () => {
       errorMessage:''
      })
     useEffect(()=>{
-          let promise=new Promise((res,rej)=>{
+          let promise=new Promise((res)=>{
               setState({...state,loading:true})
               let response=ContactServices.getContact(contactId)
               res(response)
@@ -23,12 +23,9 @@ const ViewContact = () => {
             setState({...state,loading:false,errorMessage:alert("data is not found!!!")})
           })
     },[contactId])
-    let {loading,contact,errorMessage}=state;
+    let {loading,contact}=state;
   return (
     <div>
-      {/* <pre>{JSON.stringify(contact)}</pre> */}
-      {/* <h2>{contactId}</h2> */}
-      {/* <h1>View Contact</h1> */}
       <section className="view-contact">
         <div className="container p-3">
              <div className="row">

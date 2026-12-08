@@ -21,13 +21,12 @@ const ContactList = () => {
    errorMessage:''
   })
   useEffect(()=>{
-   let prom1=new Promise((res1,rej1)=>{
+   let prom1=new Promise((res1)=>{
           setState({...state,loading:true,contacts:[]})
           
 
          let response=ContactServices.getAllContacts();
          res1(response)
-         // rej1("error")
 
    })
 
@@ -45,13 +44,13 @@ const ContactList = () => {
 //   deleteContact handle
 
 let clickDelete=(contactId)=>{
-   let promise=new Promise((res,rej)=>{
+   let promise=new Promise((res)=>{
           let deleteContact=ContactServices.deleteContact(contactId);
           res(deleteContact)
    })
    promise.then((res1)=>{
           if (res1) {
-            let prom1=new Promise((res1,rej1)=>{
+            let prom1=new Promise((res1)=>{
                setState({...state,loading:true,contacts:[]})
                
      
@@ -93,12 +92,10 @@ let searchContact=(event)=>{
          
          
   
-   let {loading,contacts,errorMessage,filteredContact}=state
+   let {loading,filteredContact}=state
   return (
     <div>
     <React.Fragment>
-         {/* <pre>{JSON.stringify(contacts)}</pre> */}
-         {/* <pre>{JSON.stringify(query.text)}</pre> */}
         <section className="contact-search p-3">
              <div className="container">
                 <div className="grid">

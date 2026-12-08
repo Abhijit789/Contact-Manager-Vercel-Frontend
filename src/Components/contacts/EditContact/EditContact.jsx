@@ -25,7 +25,7 @@ const EditContact = () => {
 
   })
   useEffect(()=>{
-    let promise=new Promise((res,rej)=>{
+    let promise=new Promise((res)=>{
        setState({...state,loading:true})
        let response=ContactServices.getContact(contactId);
        res(response)
@@ -43,11 +43,11 @@ const EditContact = () => {
         [event.target.name]:event.target.value
     }})
  }
- let{loading,contact,errorMessage}=state;
+ let{loading,contact}=state;
  let submitForm=(event)=>{
     
   event.preventDefault()
-  let promise=new Promise((res,rej)=>{
+  let promise=new Promise((res)=>{
    setState({...state,loading:true})
    let response=ContactServices.updateContact(contact,contactId)
    res(response)
@@ -60,15 +60,13 @@ const EditContact = () => {
       else{
        navigate(`/contacts/edit/${contactId}`,{replace:false})
       }
-  }).catch((rej1)=>{
+  }).catch(()=>{
    setState({...state,loading:false,errorMessage:alert("data is not found!!!")})
       
   })
 }
    return (
-    // <h1>Edit Contact</h1>
     <>    
-    {/* <pre>{JSON.stringify(contact)}</pre> */}
     {
       loading?<Spinner/>:<React.Fragment>
            <section className='edit-contact'>

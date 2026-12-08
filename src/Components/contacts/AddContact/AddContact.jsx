@@ -29,12 +29,12 @@ const AddContact = () => {
      }})
   }
   
-  let{loading,contact,groups,errorMessage}=state;
+  let{contact}=state;
 
   let submitForm=(event)=>{
     
        event.preventDefault()
-       let promise=new Promise((res,rej)=>{
+       let promise=new Promise((res)=>{
         setState({...state,loading:true})
         let response=ContactServices.createContact(contact)
         res(response)
@@ -47,7 +47,7 @@ const AddContact = () => {
            else{
             navigate("/contacts/add",{replace:false})
            }
-       }).catch((rej1)=>{
+       }).catch(()=>{
         setState({...state,loading:false,errorMessage:alert("data is not found!!!")})
            
        })
@@ -56,8 +56,6 @@ const AddContact = () => {
 
   return (
     <div>
-      {/* <h1>Add Contacts</h1> */}
-      {/* <pre>{JSON.stringify(contact)}</pre> */}
       <section className='add-contact'>
         <div className="container p-3">
           <div className="row">
